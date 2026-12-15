@@ -38,6 +38,35 @@ In a local build with `CONTEXT=production`, block Google tag network requests an
 
 Run `pnpm test`, `pnpm check`, and `CONTEXT=production pnpm build` for automated checks.
 
+### Production verification, 15 December 2026
+
+Verified the published `a0bdecf` build with two actual clipboard actions in Safari:
+
+- Copied the Suites installation command from `/docs/get-started/installation/`.
+- Copied the complete solitary test from `/docs/guides/nestjs/`.
+
+Both controls displayed `Copied!`. The GA Realtime report initially contained no events, then received exactly one `installation_copy` and one `test_example_copy`. This verifies delivery for these two paths without changing the tracking code or the key-event definitions. It does not prove delivery for browsers with analytics blockers or disabled JavaScript.
+
+Both URLs included `?analytics_check=2026-12-15`. These two copies are verification traffic, not reader adoption. Exclude `pageLocation` containing `analytics_check=` when reviewing adoption, and do not interpret these first recorded copies as organic growth. Keep the earlier production-host and spam-source filters too.
+
+The example-copy event covers the NestJS, InversifyJS, and InjectionJS guides. It does not count copies on the homepage, conceptual guides, API reference, or the whole-page Markdown button. A zero count therefore means no recorded successful copies within this scope, not no use of Suites.
+
+## Review the adoption and search changes
+
+After publication, record its date and commit before measuring the result. Review four complete weeks of published changes against the preceding four weeks, matching weekdays. Leave the deployment day and incomplete processing days out of the comparison. The planned review checkpoint is **12 January 2027**; move it if publication is later than 15 December.
+
+For GA, review:
+
+- Google organic users and sessions, with engagement time per session.
+- Homepage to docs and homepage to Quick Start funnels.
+- Quick Start, framework-guide, and migration-guide readership.
+- `installation_copy`, `test_example_copy`, and `search_result_click`, with distinct users as well as event counts.
+- Returning users, separating known verification and preview-referral traffic.
+
+For Search Console, compare the same-length periods for the homepage, NestJS guide, and test-doubles guide individually. Filter to each exact page and export its **Queries** table with date comparison enabled. Also compare relevant queries by device. A site-wide three-month export cannot identify which page or query caused a recent change, and a change in the overall average position can reflect a different query mix.
+
+Keep the homepage's approved framework description and existing descriptive search title. The current changes clarify framework and runner roles, surface test-double definitions earlier, and shorten navigation to the first test and migration instructions. Treat improved clicks or copies as an outcome to measure, not a promised effect of these edits.
+
 ## Compare launch performance
 
 Use the property's **Asia/Jerusalem** timezone and complete days of equal length. Exclude the November 5, 2026 launch day when comparing the launch windows. Filter `hostName` to `suites.dev` to remove local and other-domain traffic. Normalize trailing slashes when grouping page paths.
