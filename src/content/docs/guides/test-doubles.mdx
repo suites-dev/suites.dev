@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 title: "TypeScript Test Doubles: Mocks, Stubs, Spies, and Fakes"
-description: "Configure typed mocks, verify calls, and choose test doubles for TypeScript unit tests with Suites, Jest, and Vitest."
+description: "Learn the difference between mocks, stubs, spies, and fakes in TypeScript. Configure typed dependency mocks using Suites with Jest or Vitest."
 keywords: [test doubles, mocks, stubs, spies, fakes, mocks vs stubs, typescript testing, unit testing, mock generation typescript, auto mocks, nestjs testing, vitest mocks, jest mocks]
 meta_title: "TypeScript Test Doubles: Mocks, Stubs, Spies, and Fakes"
 ---
@@ -9,7 +9,22 @@ meta_title: "TypeScript Test Doubles: Mocks, Stubs, Spies, and Fakes"
 import ImportedDependencyDiagram from '@/components/docs/ImportedDependencyDiagram.astro';
 import ClassDependenciesExample from '@/components/docs/ClassDependenciesExample.astro';
 
-A **test double** replaces a dependency in a test so you can control its behavior. With Suites, retrieve the mock, set the value its method should return, and assert the result.
+A **test double** replaces a dependency in a test so you can control its behavior. Choose a mock, stub, spy, or fake for the behavior you need to test, then follow the complete Suites example below.
+
+## Choose a Test Double
+
+The terminology comes from [xUnit Test Patterns](http://xunitpatterns.com/Test%20Double.html) and [Martin Fowler's discussion of mocks and stubs](https://martinfowler.com/articles/mocksArentStubs.html). Libraries use these terms differently; Suites calls a replacement object a mock and its replacement methods stubs.
+
+| Test double | Purpose | Example |
+| --- | --- | --- |
+| **Stub** | Supplies a controlled response | Return a user without querying a database |
+| **Mock** | Supports checking expected interactions | Verify the repository received the requested ID |
+| **Spy** | Records calls to an existing method; behavior can also be replaced | Observe a real collaborator with `jest.spyOn()` or `vi.spyOn()` |
+| **Fake** | Provides a simplified working implementation | Store records in an in-memory repository |
+
+Suites' doubles adapters create mocks and stub methods. Write a fake implementation yourself when the test needs stateful behavior, and use the runner's spy API when you need to observe an existing method.
+
+For your first Suites test, follow [Quick Start](/docs/get-started/quickstart/) with NestJS, InversifyJS, or InjectionJS. This guide builds on the same setup with Jest or Vitest.
 
 ## Define the service for your framework
 
@@ -55,19 +70,6 @@ describe('UserService, dependency mocks', () => {
 Run `pnpm exec jest` or `pnpm exec vitest run`. This test should pass without executing the real repository method.
 
 `repository` is the **mock**, a replacement for the dependency. Its `findName` method is a **stub**: `.mockResolvedValue()` supplies the response, and the runner records calls so you can verify how the service used it.
-
-## Choose a Test Double
-
-The terminology comes from [xUnit Test Patterns](http://xunitpatterns.com/Test%20Double.html) and [Martin Fowler's discussion of mocks and stubs](https://martinfowler.com/articles/mocksArentStubs.html). Libraries use these terms differently; Suites calls a replacement object a mock and its replacement methods stubs.
-
-| Test double | Purpose | Example |
-| --- | --- | --- |
-| **Stub** | Supplies a controlled response | Return a user without querying a database |
-| **Mock** | Supports checking expected interactions | Verify the repository received the requested ID |
-| **Spy** | Records calls to an existing method; behavior can also be replaced | Observe a real collaborator with `jest.spyOn()` or `vi.spyOn()` |
-| **Fake** | Provides a simplified working implementation | Store records in an in-memory repository |
-
-Suites' doubles adapters create mocks and stub methods. Write a fake implementation yourself when the test needs stateful behavior, and use the runner's spy API when you need to observe an existing method.
 
 ## Verify Results and Interactions
 

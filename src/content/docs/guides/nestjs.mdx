@@ -1,13 +1,15 @@
 ---
 sidebar_position: 5
-title: Testing NestJS Services
-description: Test NestJS services with Suites, typed dependency mocks, custom injection tokens, and selected real collaborators.
+title: NestJS Unit Testing with Jest or Vitest
+description: "Unit test NestJS services with Suites and Jest or Vitest. Create typed dependency mocks, use injection tokens, and choose when to use Nest's testing module."
 meta_title: "NestJS Unit Testing with Jest or Vitest"
 ---
 
 import ContainerComparisonDiagram from '@/components/docs/ContainerComparisonDiagram.astro';
 
-Use `@suites/di.nestjs` with Jest or Vitest to test a NestJS **provider**, a class managed by dependency injection.
+Unit test a NestJS **provider**, a class managed by dependency injection, with Suites and either Jest or Vitest. NestJS supplies dependency injection, your runner executes tests and assertions, and Suites constructs the service with typed dependency mocks through `@suites/di.nestjs`.
+
+For your first Suites test, follow [Quick Start](/docs/get-started/quickstart/) to choose your framework and runner. For an existing Suites 3 project, start with [Migrating from Suites 3 to 4](/docs/migration-guides/from-v3/).
 
 **Choose your test boundary:** Suites reads injection metadata and constructs your service with controlled dependencies. Use Nest's `Test.createTestingModule()` with the relevant production modules and providers to verify their wiring and resolution. Both approaches can use mocks. [Compare Suites with framework test containers](/docs/guides/how-suites-works/#suites-vs-your-frameworks-test-container).
 
